@@ -1,0 +1,6 @@
+node_modules/
+build/
+target/
+.vite/
+.DS_Store
+*.log
