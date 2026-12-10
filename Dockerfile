@@ -7,6 +7,7 @@ RUN bun install --frozen-lockfile
 
 COPY tsconfig.json vite.config.ts ./
 COPY src/client src/client
+COPY scripts scripts
 
 RUN bun run typecheck && bun run build-client
 

@@ -1,6 +1,6 @@
-export type Category = "all" | "systems" | "apps" | "mobile" | "ai";
+export type Category = "all" | "productivity" | "infrastructure" | "mobile";
 
-export interface Project {
+export interface Product {
   id: string;
   name: string;
   category: Exclude<Category, "all">;
@@ -13,31 +13,20 @@ export interface Project {
 }
 
 export const CATEGORIES: { id: Category; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "systems", label: "Systems & Rust" },
-  { id: "apps", label: "Self-Hosted Apps" },
+  { id: "all", label: "All Products" },
+  { id: "productivity", label: "Productivity Apps" },
+  { id: "infrastructure", label: "Infrastructure & Rust" },
   { id: "mobile", label: "Mobile & ML" },
-  { id: "ai", label: "AI Tooling" },
 ];
 
-export const PROJECTS: Project[] = [
-  {
-    id: "database",
-    name: "database",
-    category: "systems",
-    tagline: "Small Rust database server & embedded engine",
-    description:
-      "A compact Rust database for apps that don't need full Postgres. No SQL parser or query optimizer — typed clients construct queries against explicit indexes, running either embedded in-process or over TCP.",
-    stack: ["Rust", "Storage Engine", "Typed Client"],
-    repo: "https://github.com/hoiekim/database",
-  },
+export const PRODUCTS: Product[] = [
   {
     id: "doc",
-    name: "doc",
-    category: "apps",
-    tagline: "Real-time collaborative wiki",
+    name: "Doc",
+    category: "productivity",
+    tagline: "Real-time collaborative wiki & knowledge base",
     description:
-      "Self-hosted collaborative wiki with live cursors, nested spaces, inline comments, and public page publishing. Runs as a single Rust server idling under 128 MB of RAM.",
+      "Multi-user collaborative workspace with live cursors, nested spaces, inline comments, structured tables, and public web publishing. Engineered as a single Rust server idling under 128 MB of memory.",
     stack: ["Rust", "TypeScript", "React", "WebSockets"],
     repo: "https://github.com/hoiekim/doc",
     liveUrl: "https://doc.hoie.kim",
@@ -45,11 +34,11 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "mail",
-    name: "mail",
-    category: "apps",
-    tagline: "Multi-domain email client with infinite aliases",
+    name: "Mail",
+    category: "productivity",
+    tagline: "Multi-domain email platform with wildcard aliases",
     description:
-      "Self-hosted email server and web client supporting custom domains via DNS verification, wildcard per-service aliases (*@user.domain), SMTP/IMAP, and read-only domain sharing.",
+      "Full-stack email server and web client with custom DNS domain verification, unlimited per-service aliases (*@user.domain), SMTP/IMAP support, and read-only domain sharing.",
     stack: ["Rust", "TypeScript", "React", "SMTP / IMAP"],
     repo: "https://github.com/hoiekim/mail",
     liveUrl: "https://mail.hoie.kim",
@@ -57,11 +46,11 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "budget",
-    name: "budget",
-    category: "apps",
-    tagline: "Personal finance & cash-flow tracker",
+    name: "Budget",
+    category: "productivity",
+    tagline: "Personal finance & cash-flow analytics",
     description:
-      "Tracks accounts, transactions, investments, and Sankey cash flows with Plaid and SimpleFin integrations. Includes a public live demo (demo / budget).",
+      "Financial account aggregation, transaction categorization, portfolio tracking, and Sankey cash-flow visualization powered by Plaid and SimpleFin integrations. Public live demo available (demo / budget).",
     stack: ["TypeScript", "React", "PostgreSQL"],
     repo: "https://github.com/hoiekim/budget",
     liveUrl: "https://budget.hoie.kim",
@@ -69,52 +58,42 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "turnip",
-    name: "turnip",
+    name: "Turnip",
     category: "mobile",
-    tagline: "On-device iOS auto-editor for tricking videos",
+    tagline: "On-device Core ML video auto-editor for athletes",
     description:
-      "Trims dead time from practice recordings, splits multi-trick sessions into individual clips, and auto-crops to the athlete using on-device Vision pose keypoints and Core ML — paired with a Rust dataset farm and Python training pipeline.",
+      "Automatically trims setup time from raw practice sessions, splits multi-trick recordings into individual clips, and auto-crops to the athlete using on-device Vision pose keypoints and Core ML — paired with a Rust dataset backend and Python training pipeline.",
     stack: ["Swift", "SwiftUI", "Core ML", "Rust", "Python"],
     repo: "https://github.com/hoiekim/turnip-ios",
   },
   {
-    id: "ai-agent-plugins",
-    name: "ai-agent-plugins",
-    category: "ai",
-    tagline: "Plugins & skills for AI coding agents",
+    id: "database",
+    name: "Database",
+    category: "infrastructure",
+    tagline: "Compact Rust storage engine & database server",
     description:
-      "Reusable plugin marketplace and workflow skills for autonomous PR review loops, automated CI/review fixing, and multi-agent engineering pipelines.",
-    stack: ["TypeScript", "Agent Workflows"],
-    repo: "https://github.com/hoiekim/ai-agent-plugins",
-  },
-  {
-    id: "acme",
-    name: "acme",
-    category: "systems",
-    tagline: "Static Rust ACME certificate renewer",
-    description:
-      "Drop-in replacement for certbot renewal containers in a scratch image using instant-acme, rustls, and rcgen — keeping certbot's /etc/letsencrypt layout at a fraction of the memory.",
-    stack: ["Rust", "TLS", "ACME"],
-    repo: "https://github.com/hoiekim/acme",
+      "Purpose-built Rust database for services that don't need full Postgres overhead. Typed clients query explicit indexes directly with zero SQL parser or query-planner bloat, running either embedded in-process or over TCP.",
+    stack: ["Rust", "Storage Engine", "Typed Client"],
+    repo: "https://github.com/hoiekim/database",
   },
   {
     id: "auth",
-    name: "auth",
-    category: "apps",
-    tagline: "Self-hosted OAuth2 / OIDC & Passkey provider",
+    name: "Auth",
+    category: "infrastructure",
+    tagline: "OAuth2 / OIDC & Passkey identity service",
     description:
-      "Lightweight identity provider backing self-hosted web and native apps with passkeys, scoped service access, and short-lived tokens.",
+      "Lightweight identity provider supporting WebAuthn passkeys, scoped per-service access tokens, and centralized session revocation across web and native clients.",
     stack: ["TypeScript", "OIDC", "WebAuthn"],
     repo: "https://github.com/hoiekim/auth",
   },
   {
-    id: "keyboards-ios",
-    name: "keyboards-ios",
-    category: "mobile",
-    tagline: "Minimalistic English & Korean iOS keyboard",
+    id: "acme",
+    name: "Acme",
+    category: "infrastructure",
+    tagline: "Static Rust TLS certificate automation",
     description:
-      "Fast, distraction-free iOS keyboard extension built natively in Swift for bilingual English and Korean typing.",
-    stack: ["Swift", "iOS Extension"],
-    repo: "https://github.com/hoiekim/keyboards-ios",
+      "Drop-in replacement for certbot renewal containers packaged in a minimal scratch image using instant-acme, rustls, and rcgen at a fraction of Python's memory footprint.",
+    stack: ["Rust", "TLS", "ACME"],
+    repo: "https://github.com/hoiekim/acme",
   },
 ];

@@ -1,53 +1,66 @@
 import { useEffect, useState } from "react";
-import { CATEGORIES, PROJECTS, type Category } from "./projects";
+import { CATEGORIES, PRODUCTS, type Category } from "./projects";
 
 type Theme = "dark" | "light";
 
-function initialTheme(): Theme {
-  try {
-    const saved = localStorage.getItem("theme");
-    if (saved === "dark" || saved === "light") return saved;
-  } catch {
-    // Ignore storage access errors.
-  }
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-}
-
 export function App() {
   const [category, setCategory] = useState<Category>("all");
-  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const [theme, setTheme] = useState<Theme>("dark");
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
     try {
-      localStorage.setItem("theme", theme);
+      const saved = localStorage.getItem("theme");
+      if (saved === "dark" || saved === "light") {
+        setTheme(saved);
+        return;
+      }
     } catch {
       // Ignore storage access errors.
     }
+    if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+      setTheme("light");
+    }
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
   }, [theme]);
 
-  const visibleProjects =
-    category === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === category);
+  const toggleTheme = () => {
+    setTheme((current) => {
+      const next: Theme = current === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Ignore storage access errors.
+      }
+      return next;
+    });
+  };
+
+  const visibleProducts =
+    category === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === category);
 
   return (
     <div className="page">
       <header className="header">
         <a className="brand" href="/">
           <span className="brand-mark" aria-hidden="true">
-            h
+            H
           </span>
-          <span>hoie.kim</span>
+          <span>Hoie Kim</span>
         </a>
         <nav className="nav" aria-label="Primary">
-          <a href="#projects">Projects</a>
-          <a href="#approach">Approach</a>
+          <a href="#products">Products</a>
+          <a href="#platform">Platform</a>
+          <a href="#contact">Contact</a>
           <a href="https://github.com/hoiekim" target="_blank" rel="noreferrer">
             GitHub
           </a>
           <button
             type="button"
             className="theme-toggle"
-            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            onClick={toggleTheme}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             {theme === "dark" ? "Light" : "Dark"}
@@ -57,21 +70,16 @@ export function App() {
 
       <main>
         <section className="hero">
-          <p className="eyebrow">Bay Area · Systems &amp; Full-Stack Engineer</p>
-          <h1>Hoie Kim</h1>
+          <p className="eyebrow">hoie.kim · Independent Software Studio</p>
+          <h1>Lightweight cloud software built to own and scale.</h1>
           <p className="lead">
-            Building lightweight self-hosted software in Rust, TypeScript, and Swift — from a
-            custom storage engine and real-time wiki to on-device iOS ML tools and autonomous coding
-            agent workflows.
+            Hoie Kim builds self-hosted productivity platforms, compact Rust infrastructure, and
+            on-device machine learning products — engineered for minimal cloud footprints, fast
+            performance, and end-to-end reliability.
           </p>
           <div className="hero-actions">
-            <a
-              className="button button-primary"
-              href="https://github.com/hoiekim"
-              target="_blank"
-              rel="noreferrer"
-            >
-              github.com/hoiekim
+            <a className="button button-primary" href="#products">
+              Explore Products
             </a>
             <a
               className="button button-secondary"
@@ -81,13 +89,16 @@ export function App() {
             >
               Try Budget Demo
             </a>
+            <a className="button button-secondary" href="mailto:hello@hoie.kim">
+              hello@hoie.kim
+            </a>
           </div>
         </section>
 
-        <section id="projects" className="section">
+        <section id="products" className="section">
           <div className="section-head">
-            <h2>Projects</h2>
-            <div className="filters" role="tablist" aria-label="Filter projects">
+            <h2>Products</h2>
+            <div className="filters" role="tablist" aria-label="Filter products">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat.id}
@@ -104,66 +115,86 @@ export function App() {
           </div>
 
           <div className="grid">
-            {visibleProjects.map((project) => (
-              <article key={project.id} className="card">
+            {visibleProducts.map((product) => (
+              <article key={product.id} className="card">
                 <div className="card-top">
-                  <h3>{project.name}</h3>
-                  <p className="tagline">{project.tagline}</p>
+                  <h3>{product.name}</h3>
+                  <p className="tagline">{product.tagline}</p>
                 </div>
-                <p className="description">{project.description}</p>
+                <p className="description">{product.description}</p>
                 <ul className="tags" aria-label="Technologies">
-                  {project.stack.map((item) => (
+                  {product.stack.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
                 <div className="card-links">
-                  <a href={project.repo} target="_blank" rel="noreferrer">
-                    Source →
-                  </a>
-                  {project.liveUrl && (
-                    <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                      {project.liveLabel ?? "Live"} ↗
+                  {product.liveUrl && (
+                    <a href={product.liveUrl} target="_blank" rel="noreferrer">
+                      {product.liveLabel ?? "Open App"} ↗
                     </a>
                   )}
+                  <a href={product.repo} target="_blank" rel="noreferrer">
+                    GitHub →
+                  </a>
                 </div>
               </article>
             ))}
           </div>
         </section>
 
-        <section id="approach" className="section approach">
-          <h2>Engineering Approach</h2>
+        <section id="platform" className="section approach">
+          <h2>Platform &amp; Engineering Standards</h2>
           <div className="pillars">
             <div className="pillar">
-              <h3>Small footprints</h3>
+              <h3>Resource-efficient cloud architecture</h3>
               <p>
-                Services are written to idle in tens of megabytes so an entire personal suite runs
-                comfortably on a single modest machine.
+                Core services are written in Rust and TypeScript to idle in tens of megabytes,
+                enabling high-density, low-cost cloud deployments without sacrificing throughput.
               </p>
             </div>
             <div className="pillar">
-              <h3>End-to-end ownership</h3>
+              <h3>Zero-downtime delivery</h3>
               <p>
-                From custom Rust storage and TLS renewal binaries to React UIs, SwiftUI apps, and
-                rolling zero-downtime deploys.
+                Every service ships as a hardened container with built-in health probes, rolling
+                replacements, automated TLS renewal, and end-to-end verification.
               </p>
             </div>
             <div className="pillar">
-              <h3>Agent-native workflows</h3>
+              <h3>Open-source core</h3>
               <p>
-                Continuous automated review, end-to-end browser verification, and plugin tooling
-                built for high-throughput solo engineering.
+                Products and foundational libraries are developed transparently in public
+                repositories under permissive licenses for inspection and self-hosting.
               </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="contact" className="section contact">
+          <h2>Company &amp; Contact</h2>
+          <div className="contact-box">
+            <p>
+              Hoie Kim is an independent software company based in the San Francisco Bay Area. For
+              product inquiries, cloud partnerships, or security reports, reach out directly.
+            </p>
+            <div className="contact-links">
+              <a href="mailto:hello@hoie.kim">hello@hoie.kim</a>
+              <a href="https://github.com/hoiekim" target="_blank" rel="noreferrer">
+                github.com/hoiekim
+              </a>
+              <a href="https://hoie.kim">https://hoie.kim</a>
             </div>
           </div>
         </section>
       </main>
 
       <footer className="footer">
-        <span>© {new Date().getFullYear()} Hoie Kim</span>
-        <a href="https://github.com/hoiekim/hoie.kim" target="_blank" rel="noreferrer">
-          Source for this site
-        </a>
+        <span>© 2026 Hoie Kim · San Francisco Bay Area</span>
+        <div className="footer-links">
+          <span>No third-party trackers or ads</span>
+          <a href="https://github.com/hoiekim/hoie.kim" target="_blank" rel="noreferrer">
+            Source
+          </a>
+        </div>
       </footer>
     </div>
   );
