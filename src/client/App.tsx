@@ -48,7 +48,7 @@ export function App() {
           <span className="brand-mark" aria-hidden="true">
             H
           </span>
-          <span>Hoie Labs</span>
+          <span>Hoie Kim</span>
         </a>
         <nav className="nav" aria-label="Primary">
           <a href="#products">Products</a>
@@ -73,7 +73,7 @@ export function App() {
           <p className="eyebrow">hoie.kim · Independent Software Studio</p>
           <h1>Lightweight cloud software built to own and scale.</h1>
           <p className="lead">
-            Hoie Labs builds self-hosted productivity platforms, compact Rust infrastructure, and
+            Hoie Kim builds self-hosted productivity platforms, compact Rust infrastructure, and
             on-device machine learning products — engineered for minimal cloud footprints, fast
             performance, and end-to-end reliability.
           </p>
@@ -173,9 +173,8 @@ export function App() {
           <h2>Company &amp; Contact</h2>
           <div className="contact-box">
             <p>
-              Hoie Labs is an independent software company based in the San Francisco Bay Area,
-              founded by Hoie Kim. For product inquiries, cloud partnerships, or security reports,
-              reach out directly.
+              Hoie Kim is an independent software company based in the San Francisco Bay Area. For
+              product inquiries, cloud partnerships, or security reports, reach out directly.
             </p>
             <div className="contact-links">
               <a href="mailto:hello@hoie.kim">hello@hoie.kim</a>
@@ -189,7 +188,7 @@ export function App() {
       </main>
 
       <footer className="footer">
-        <span>© 2026 Hoie Labs · San Francisco Bay Area</span>
+        <span>© 2026 Hoie Kim · San Francisco Bay Area</span>
         <div className="footer-links">
           <span>No third-party trackers or ads</span>
           <a href="https://github.com/hoiekim/hoie.kim" target="_blank" rel="noreferrer">
