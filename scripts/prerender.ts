@@ -13,6 +13,6 @@ if (!html.includes(marker)) {
 }
 
 const rendered = renderToString(createElement(App));
-const out = html.replace(marker, `<div id="root">${rendered}</div>`);
+const out = html.replace(marker, () => `<div id="root">${rendered}</div>`);
 writeFileSync(indexPath, out, "utf8");
 console.log(`Prerendered ${rendered.length} bytes into build/client/index.html`);

@@ -24,12 +24,19 @@ export function App() {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
-    try {
-      localStorage.setItem("theme", theme);
-    } catch {
-      // Ignore storage access errors.
-    }
   }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((current) => {
+      const next: Theme = current === "dark" ? "light" : "dark";
+      try {
+        localStorage.setItem("theme", next);
+      } catch {
+        // Ignore storage access errors.
+      }
+      return next;
+    });
+  };
 
   const visibleProducts =
     category === "all" ? PRODUCTS : PRODUCTS.filter((p) => p.category === category);
@@ -53,7 +60,7 @@ export function App() {
           <button
             type="button"
             className="theme-toggle"
-            onClick={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+            onClick={toggleTheme}
             aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             {theme === "dark" ? "Light" : "Dark"}
