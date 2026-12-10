@@ -326,6 +326,35 @@ a {
   color: var(--muted);
 }
 
+.contact-box {
+  margin-top: 16px;
+  padding: 20px 22px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.contact-box p {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  color: var(--muted);
+  max-width: 720px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--accent);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.contact-links a:hover {
+  text-decoration: underline;
+}
+
 .footer {
   display: flex;
   flex-wrap: wrap;
@@ -336,6 +365,12 @@ a {
   border-top: 1px solid var(--border);
   font-size: 0.84rem;
   color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
 }
 
 .footer a:hover {
