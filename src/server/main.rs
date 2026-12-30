@@ -1,7 +1,8 @@
 use hoie_kim::{handle_request, AppState};
+use hyper::server::conn::http1::Builder;
 use hyper::service::service_fn;
 use hyper_util::rt::TokioIo;
-use hyper_util::server::conn::auto::Builder;
+use hyper_util::server::graceful::GracefulShutdown;
 use std::io::{Read, Write};
 use std::net::{SocketAddr, TcpStream};
 use std::path::PathBuf;
@@ -115,6 +116,8 @@ async fn main() -> ExitCode {
     let shutdown = shutdown_signal();
     tokio::pin!(shutdown);
 
+    let graceful = GracefulShutdown::new();
+
     loop {
         tokio::select! {
             _ = &mut shutdown => {
@@ -126,15 +129,22 @@ async fn main() -> ExitCode {
                     continue;
                 };
                 let state = Arc::clone(&state);
+                let io = TokioIo::new(stream);
+                let service = service_fn(move |req| handle_request(req, Arc::clone(&state)));
+                let conn = Builder::new().serve_connection(io, service);
+                let conn = graceful.watch(conn);
                 tokio::spawn(async move {
-                    let io = TokioIo::new(stream);
-                    let service = service_fn(move |req| handle_request(req, Arc::clone(&state)));
-                    let _ = Builder::new(hyper_util::rt::TokioExecutor::new())
-                        .http1_only()
-                        .serve_connection(io, service)
-                        .await;
+                    let _ = conn.await;
                 });
             }
+        }
+    }
+
+    drop(listener);
+    tokio::select! {
+        _ = graceful.shutdown() => {}
+        _ = tokio::time::sleep(Duration::from_secs(10)) => {
+            eprintln!("timed out waiting for connections to drain");
         }
     }
 
